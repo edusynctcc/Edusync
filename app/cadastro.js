@@ -22,9 +22,6 @@ const LARGURA_DESKTOP = 900;
 
 const SITE_DO_PROJETO = "https://dellamuraissa-souza.github.io/Edusync-site/";
 
-// No navegador, abre em outra aba: quem estava preenchendo o formulário não
-// perde o que já digitou. No celular, entrega o endereço para o navegador
-// do sistema.
 function abrirSiteDoProjeto() {
   if (Platform.OS === "web") {
     window.open(SITE_DO_PROJETO, "_blank", "noopener,noreferrer");
@@ -43,23 +40,10 @@ const propsFundo = IMAGEM_FUNDO
   ? { source: IMAGEM_FUNDO, resizeMode: "cover" }
   : {};
 
-// A imagem de fundo no celular.
-//
-// Desligada: no aparelho real ela não ficou boa. Para trazer de volta, põe
-// true aqui e ajusta o tamanho no ALTURA_GRAFISMO logo abaixo.
 const IMAGEM_NO_CELULAR = false;
 
-// Proporção (largura / altura) do grafismo, para ele nunca distorcer.
 const PROPORCAO_GRAFISMO = 962 / 1181;
 
-// Quanto da ALTURA da tela o grafismo ocupa, no canto de baixo.
-//
-// O tamanho vem da altura, não da largura. Se viesse da largura, num celular
-// alto o desenho comeria metade da tela e sobrava um vazio enorme entre o
-// cartão e o laranja. Amarrado à altura, ele fica do mesmo tamanho relativo
-// em qualquer aparelho.
-//
-// 0.32 = um terço da tela, discreto. Aumente para ele ficar mais presente.
 const ALTURA_GRAFISMO = 0.32;
 
 const AZUL = "#2E6FB0";
@@ -479,15 +463,6 @@ const styles = StyleSheet.create({
 
   tela: { flex: 1, backgroundColor: COR.marinho },
 
-  // O grafismo do fundo, ancorado no canto de baixo à esquerda.
-  //
-  // Não dá para usar ImageBackground com "cover" aqui: o celular é muito mais
-  // alto que largo, então o cover ampliaria a imagem até cobrir a altura e
-  // sobraria só uma faixa estreita do meio dela -- a composição se perde.
-  //
-  // A altura vem do ALTURA_GRAFISMO lá em cima (aplicada no próprio
-  // componente, porque depende do tamanho da tela) e a largura sai dela pelo
-  // aspectRatio, então o desenho nunca distorce.
   grafismoCelular: {
     position: "absolute",
     left: 0,
@@ -497,16 +472,6 @@ const styles = StyleSheet.create({
   },
   areaTeclado: { flex: 1 },
   scrollTransparente: { backgroundColor: "transparent" },
-  // Sem justifyContent: "center" aqui, de proposito.
-  //
-  // Centralizar com justifyContent dentro de uma area rolavel funciona
-  // enquanto o conteudo cabe. Quando ele passa da altura disponivel -- com o
-  // teclado aberto, com zoom, ou numa tela baixa -- o excedente transborda
-  // para os DOIS lados, e a parte que sobe fica fora do alcance da rolagem:
-  // o topo do cartao some e nao tem como chegar nele.
-  //
-  // O "marginVertical: auto" la no cartao centraliza do mesmo jeito quando
-  // sobra espaco, e quando nao sobra, encosta no topo e deixa rolar ate o fim.
   scroll: {
     flexGrow: 1,
     alignItems: "center",
@@ -519,9 +484,6 @@ const styles = StyleSheet.create({
     backgroundColor: COR.marinho,
     overflow: "hidden",
   },
-  // O conteudo do desktop agora mora dentro de um ScrollView. Antes, numa
-  // janela baixa (projetor de sala, notebook pequeno), o cartao de 600px de
-  // altura nao cabia, o topo dele era cortado e nao havia rolagem nenhuma.
   scrollDesktop: {
     flexGrow: 1,
     alignItems: "center",
@@ -675,7 +637,6 @@ const styles = StyleSheet.create({
   },
   campoLinha: {
     width: "100%",
-    // Ancora para o olhinho posicionado.
     position: "relative",
     flexDirection: "row",
     alignItems: "center",
@@ -691,13 +652,6 @@ const styles = StyleSheet.create({
   },
   campoIcone: { marginRight: 8 },
 
-  // O olhinho fica preso na direita da caixa, fora do fluxo.
-  //
-  // Antes ele era mais um item na fila do flexbox, disputando largura com o
-  // campo de texto. Na web o TextInput vira um <input>, e o Safari do iPhone
-  // da a esse <input> uma largura minima bem maior que a do Chrome -- com a
-  // tela estreita nao sobrava espaco e o olhinho era empurrado para fora da
-  // borda. Posicionado, nao existe largura que o expulse.
   botaoOlho: {
     position: "absolute",
     right: 14,
@@ -707,17 +661,12 @@ const styles = StyleSheet.create({
   },
   campoTexto: {
     flex: 1,
-    // Na web o TextInput vira um <input>, e todo <input> tem uma largura
-    // minima propria que o flexbox respeita. Sem este minWidth: 0 o campo se
-    // recusa a encolher quando a tela aperta, e quem sobra para fora da caixa
-    // e o olhinho da senha. So aparece no celular porque no desktop sobra
-    // espaco de sobra.
     minWidth: 0,
     paddingVertical: 9,
     fontFamily: FONTE.regular,
     fontSize: 14,
     color: COR.tintaForte,
-  },  // Espaco reservado para o olhinho, que agora flutua por cima.
+  },
   campoTextoComOlho: { paddingRight: 26 },
 
   avisoErro: {
