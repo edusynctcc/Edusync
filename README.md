@@ -1,50 +1,37 @@
-# Welcome to your Expo app 👋
+# EduSync
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Gestão Educacional Inteligente
 
-## Get started
+O EduSync é uma plataforma desenvolvida como Trabalho de Conclusão de Curso (TCC) na ETEC Ermelinda Giannini Teixeira, no curso de Desenvolvimento de Sistemas.
 
-1. Install dependencies
+O projeto tem como objetivo auxiliar professores na correção de atividades acadêmicas, contribuindo para a redução da sobrecarga de trabalho e tornando o processo de avaliação mais organizado e eficiente.
 
-   ```bash
-   npm install
-   ```
+## Sobre o projeto
 
-2. Start the app
+O EduSync busca otimizar o processo de correção de atividades, oferecendo ferramentas para que professores possam gerenciar, revisar e corrigir as atividades enviadas pelos alunos.
 
-   ```bash
-   npx expo start
-   ```
+A plataforma também busca facilitar o acompanhamento das atividades acadêmicas, centralizando informações e contribuindo para uma gestão educacional mais eficiente.
 
-In the output, you'll find options to open the app in a
+## Tecnologias utilizadas
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- JavaScript
+- React Native
+- Expo
+- Node.js
+- Express
+- Prisma
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Funcionalidades
 
-## Get a fresh project
+- Gerenciamento de atividades acadêmicas
+- Correção de atividades pelos professores
+- Revisão e acompanhamento das atividades
+- Organização de turmas e alunos
 
-When you're ready, run:
+## Equipe
 
-```bash
-npm run reset-project
-```
+Desenvolvido pelos alunos do curso técnico em Desenvolvimento de Sistemas da ETEC Ermelinda Giannini Teixeira.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Status
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Em desenvolvimento — Trabalho de Conclusão de Curso 2026.
